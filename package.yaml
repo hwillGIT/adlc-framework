@@ -1,0 +1,56 @@
+schema_version: "1.0"
+kind: ADLCPackage
+id: adlc
+framework_version: "1.1"
+purpose: Portable documentation and YAML records for agent-assisted product development.
+execution:
+  mode: declarative
+  starts_agents: false
+  grants_permissions: false
+  deploys_software: false
+  requires_hermes: false
+  requires_manus: false
+  enforcement_owner: The consuming workflow and its existing protected systems.
+files:
+  - path: documentation-standard.yaml
+    schema: schemas/documentation-standard.schema.json
+  - path: framework.yaml
+    schema: schemas/framework.schema.json
+  - path: templates/change-record.yaml
+    schema: schemas/change-record.schema.json
+  - path: examples/return-to-work.yaml
+    schema: schemas/change-record.schema.json
+documents:
+  - README.md
+  - DOCUMENTATION.md
+  - YAML.md
+  - adlc-framework.md
+  - adlc-implementation-kit.md
+  - product-first-sdlc-v1.1.md
+validation:
+  command: python3 scripts/validate_package.py
+  tests: python3 -m unittest discover -s tests -v
+  dependencies: requirements-validation.txt
+  coverage: Structure, local references, revision consistency, and selected authority rules.
+  limit: Validation does not run a product, authenticate approval, or verify external evidence.
+skills:
+  - name: write-timeless-technical-prose
+    path: .agents/skills/write-timeless-technical-prose
+    upstream_repository: https://github.com/hwillGIT/library-of-context
+    upstream_revision: "4f2eb3ab7c58918779941654d486240d1090d80a"
+    license: MIT
+    files:
+      - path: .agents/skills/write-timeless-technical-prose/SKILL.md
+        sha256: "f7e9ee3f999f6fa3eb85ed481166616932252d17c646192bf07e95cb92fd026a"
+      - path: .agents/skills/write-timeless-technical-prose/agents/openai.yaml
+        sha256: "35febe0fa42f701271a1f04f09a7f532d03e6fab7751b8bcc65f7ddda0af9107"
+      - path: .agents/skills/write-timeless-technical-prose/references/asd-ste100-software.yaml
+        sha256: "6d9a8002faf43c910c250a38b01283a83b18a119bf0310959d38b5f3510b7cf7"
+      - path: .agents/skills/write-timeless-technical-prose/references/github-technical-communication.yaml
+        sha256: "ffa553db8a63fcc4f0f009192d1d7727562eaa55e3a724908f8d0d0e8f1c1a0c"
+      - path: .agents/skills/write-timeless-technical-prose/scripts/check_github_summary.py
+        sha256: "547c701cf3069bd0e89dcf39269fd6961415f0fd3d49d6c40b704339b0b47c2a"
+      - path: .agents/skills/write-timeless-technical-prose/scripts/check_technical_prose.py
+        sha256: "cf0ec87cee147bc17cc37f6677b25961b713a8e3683ce1c47ddeb478a826d3d3"
+      - path: .agents/skills/write-timeless-technical-prose/LICENSE
+        sha256: "d734de6fd815f632a8764615a09db4acc7b111d66b2757a7c4b64817b11d3331"

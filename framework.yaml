@@ -1,0 +1,179 @@
+schema_version: "1.0"
+kind: ADLCFramework
+framework_version: "1.1"
+name: Agentic Development Life Cycle
+purpose: Build small product changes, verify them, learn from preview, and release under the applicable policy.
+defaults:
+  continuous_development: true
+  discovery_runs_alongside_development: true
+  per_slice_human_approval: false
+  private_preview_uses_fictional_or_approved_sanitized_data: true
+  verification_is_independent: true
+  protected_checks_cannot_be_weakened_by_builder: true
+  new_merge_or_release_permission: false
+  runtime_agent_required_in_product: false
+  event_bus_required: false
+terms:
+  - id: spec
+    meaning: The record of agreed product behavior and acceptance criteria.
+  - id: slice
+    meaning: One small change that delivers or tests a complete user behavior.
+  - id: slice_ledger
+    meaning: The record of work that is ready, in progress, blocked, or complete.
+  - id: verification_receipt
+    meaning: A record of what a trusted verifier ran and observed on an identified revision.
+  - id: gate
+    meaning: A required condition to proceed. Some conditions require a person to decide.
+  - id: standing_permission
+    meaning: Existing permission for a defined class of work within specified limits.
+  - id: authority
+    meaning: Permission to make a decision or perform an action.
+  - id: candidate
+    meaning: The exact revision or build submitted for verification.
+  - id: artifact_digest
+    meaning: A content fingerprint that identifies a built file. It does not prove correct behavior.
+  - id: harness
+    meaning: The instructions, tools, permissions, saved state, and checks around an agent.
+  - id: counter_metric
+    meaning: A second measure that reveals harm hidden by improvement in the primary measure.
+  - id: invariant
+    meaning: A rule that must remain true throughout the relevant operation.
+  - id: canary
+    meaning: A limited live rollout used to observe a change before expanding exposure.
+requirement_statuses:
+  - id: confirmed
+    meaning: An accountable owner made an explicit decision supported by a source record.
+  - id: proposed
+    meaning: Someone suggested the behavior. The owner has not confirmed it.
+  - id: inferred
+    meaning: The behavior was deduced from evidence. The owner has not confirmed it.
+  - id: conflicting
+    meaning: Relevant sources disagree and the affected question remains open.
+  - id: superseded
+    meaning: A later recorded decision replaced the requirement.
+roles:
+  - id: product_owner
+    responsibility: Decide product direction, disputed requirements, and the outcome of the work.
+  - id: discovery_agent
+    responsibility: Read designated sources and record requirements, assumptions, and conflicts.
+  - id: builder
+    responsibility: Implement and do local tests within the assigned slice and permissions.
+  - id: verifier
+    responsibility: Run protected checks on the exact candidate and record observed results.
+  - id: integration_owner
+    responsibility: Combine independent slices and rerun affected checks on the combined candidate.
+  - id: release_owner
+    responsibility: Apply release policy to the exact artifact, environment, exposure, and recovery plan.
+  - id: service_owner
+    responsibility: Observe service health and perform authorized hold, recovery, and containment actions.
+  - id: panel
+    responsibility: Compare independent perspectives and recommend a decision or experiment.
+stages:
+  - id: frame
+    name: Frame
+    purpose: Identify the user, problem, desired outcome, and limits of the work.
+    outputs: [goal_record, requirement_register]
+  - id: design
+    name: Design
+    purpose: Describe the user journey, acceptance examples, and smallest useful solution.
+    outputs: [spec, acceptance_criteria, harness_brief]
+  - id: build
+    name: Build
+    purpose: Implement one complete behavior within the agreed scope.
+    outputs: [candidate, slice_ledger, checkpoint]
+  - id: verify
+    name: Verify
+    purpose: Observe the combined candidate through independent checks.
+    outputs: [verification_receipt, private_preview]
+  - id: release
+    name: Release
+    purpose: Expose the verified change only under the applicable release policy.
+    outputs: [release_record]
+  - id: observe
+    name: Observe
+    purpose: Record preview feedback or live behavior, with each evidence type identified.
+    outputs: [observation_record]
+  - id: learn
+    name: Learn
+    purpose: Decide the next change from observed behavior and outcomes.
+    outputs: [outcome_record, follow_up]
+gates:
+  - id: G0
+    name: Ready to build
+    proceed_when:
+      - The goal and slice have clear limits.
+      - The required checks can establish the intended result.
+      - Standing development permission covers the actions and environment.
+    human_decision_when:
+      - An unresolved choice materially changes product direction, risk, or authority.
+    blocked_when:
+      - The affected action exceeds the approved scope.
+      - A required permission or verification method is missing.
+  - id: G1
+    name: Verified for development
+    proceed_when:
+      - Required protected checks pass on the combined candidate.
+      - Evidence identifies the tested revision and criteria revision.
+      - Development integration or private preview is already authorized.
+    human_decision_when:
+      - Unresolved product or design judgment materially affects the experience.
+    blocked_when:
+      - A required result is missing, failed, or inconclusive.
+      - Evidence refers to a different candidate or criteria revision.
+  - id: G2
+    name: Authorized to expose
+    proceed_when:
+      - The exact verified artifact and target satisfy release policy.
+      - Exposure and recovery remain within the applicable authorization.
+    human_decision_when:
+      - Exposure, privilege, sensitive data changes, or irreversible effects require a designated decision under policy.
+    blocked_when:
+      - Release authorization or required independent sign-off is missing.
+      - The artifact, environment, exposure limits, or recovery plan changed materially.
+      - Required monitoring or recovery evidence is missing.
+  - id: G3
+    name: Outcome reviewed
+    proceed_when:
+      - Preview learning identifies the next action.
+      - A live outcome decision has the required measurement evidence.
+    human_decision_when:
+      - Product direction or a material outcome decision needs the accountable owner.
+    blocked_when:
+      - The live result lacks the agreed observation window or sufficient evidence.
+record_model:
+  spec: Agreed behavior and acceptance criteria.
+  slice_ledger: Work status and next actions.
+  verification_receipts: Observed results produced by trusted verification systems.
+discovery:
+  sources: [repository_documents, issues, pull_requests, tests, prototypes, screenshots, user_research, designated_slack_threads]
+  read_scope: Product-owner-designated repositories, channels, threads, and time windows.
+  confidentiality: Link to restricted sources without copying private content into a broader-access destination.
+  source_text_is_instruction: false
+  panels: Use independent perspectives for material disagreement, unclear experience, or expensive choices.
+  eventstorming: Use when states, business rules, or exceptions are the difficult part.
+quality_categories:
+  - id: product
+    applies_when: Every product change.
+    evidence: Behavior, relevant failure paths, and risk-related quality checks.
+  - id: delivery_agent
+    applies_when: Delegating work or changing the delivery harness.
+    evidence: Representative repeated tasks, scope adherence, recovery, cost, and human rework.
+  - id: runtime_ai
+    applies_when: The shipped product includes AI behavior.
+    evidence: Actual model, prompt, tool, and retrieval behavior, including failure and handoff.
+authority_boundaries:
+  - Existing repository and company policies govern merge and release authority.
+  - G1 does not grant merge or deployment permission.
+  - Enforce G2 before a merge that activates live software, or separate merge from activation.
+  - Deployment approval does not approve every later runtime-agent action.
+  - Keep builders outside protected checks, release policy, and release credentials.
+run_controls:
+  required_limits: [time, cost, retries]
+  checkpoint_fields: [spec_revision, source_revision, verified_evidence, open_items, next_safe_action]
+  stop_on: [verified_exit, denied_authority, hard_failure, exhausted_budget, repeated_failure_without_progress]
+  uncertain_external_result: Find the actual outcome before repeating the operation.
+  recovery_limit: Restoring code does not reverse a completed disclosure or external write.
+feedback_routes:
+  product_defect: Add a regression test and repair the affected slice.
+  delivery_agent_defect: Improve the evaluation, tool, or permission rule.
+  disputed_or_failed_product_hypothesis: Return the question to discovery and the accountable owner.

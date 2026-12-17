@@ -1,0 +1,22 @@
+name: Propose a change
+description: Propose a specific framework, documentation, or tooling change.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+      description: Explain who needs the change and what they cannot do.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Proposed behavior
+      description: Give a concrete example and explain the expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and effects
+      description: Describe alternatives, affected rules, and how the result could be verified.

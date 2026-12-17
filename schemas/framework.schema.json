@@ -1,0 +1,429 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ADLC framework v1.1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "kind": {
+      "const": "ADLCFramework"
+    },
+    "framework_version": {
+      "const": "1.1"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "defaults": {
+      "type": "object",
+      "properties": {
+        "continuous_development": {
+          "const": true
+        },
+        "discovery_runs_alongside_development": {
+          "const": true
+        },
+        "per_slice_human_approval": {
+          "const": false
+        },
+        "private_preview_uses_fictional_or_approved_sanitized_data": {
+          "const": true
+        },
+        "verification_is_independent": {
+          "const": true
+        },
+        "protected_checks_cannot_be_weakened_by_builder": {
+          "const": true
+        },
+        "new_merge_or_release_permission": {
+          "const": false
+        },
+        "runtime_agent_required_in_product": {
+          "const": false
+        },
+        "event_bus_required": {
+          "const": false
+        }
+      },
+      "required": [
+        "continuous_development",
+        "discovery_runs_alongside_development",
+        "per_slice_human_approval",
+        "private_preview_uses_fictional_or_approved_sanitized_data",
+        "verification_is_independent",
+        "protected_checks_cannot_be_weakened_by_builder",
+        "new_merge_or_release_permission",
+        "runtime_agent_required_in_product",
+        "event_bus_required"
+      ],
+      "additionalProperties": false
+    },
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "meaning": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "meaning"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "requirement_statuses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "enum": [
+              "confirmed",
+              "proposed",
+              "inferred",
+              "conflicting",
+              "superseded"
+            ]
+          },
+          "meaning": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "meaning"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "responsibility": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "responsibility"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "enum": [
+              "frame",
+              "design",
+              "build",
+              "verify",
+              "release",
+              "observe",
+              "learn"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "purpose",
+          "outputs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "enum": [
+              "G0",
+              "G1",
+              "G2",
+              "G3"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "proceed_when": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "human_decision_when": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "blocked_when": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "proceed_when",
+          "human_decision_when",
+          "blocked_when"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "record_model": {
+      "type": "object",
+      "properties": {
+        "spec": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slice_ledger": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_receipts": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "spec",
+        "slice_ledger",
+        "verification_receipts"
+      ],
+      "additionalProperties": false
+    },
+    "discovery": {
+      "type": "object",
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "read_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidentiality": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_text_is_instruction": {
+          "const": false
+        },
+        "panels": {
+          "type": "string",
+          "minLength": 1
+        },
+        "eventstorming": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "sources",
+        "read_scope",
+        "confidentiality",
+        "source_text_is_instruction",
+        "panels",
+        "eventstorming"
+      ],
+      "additionalProperties": false
+    },
+    "quality_categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "enum": [
+              "product",
+              "delivery_agent",
+              "runtime_ai"
+            ]
+          },
+          "applies_when": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "applies_when",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "authority_boundaries": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "run_controls": {
+      "type": "object",
+      "properties": {
+        "required_limits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "checkpoint_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "stop_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "uncertain_external_result": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recovery_limit": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "required_limits",
+        "checkpoint_fields",
+        "stop_on",
+        "uncertain_external_result",
+        "recovery_limit"
+      ],
+      "additionalProperties": false
+    },
+    "feedback_routes": {
+      "type": "object",
+      "properties": {
+        "product_defect": {
+          "type": "string",
+          "minLength": 1
+        },
+        "delivery_agent_defect": {
+          "type": "string",
+          "minLength": 1
+        },
+        "disputed_or_failed_product_hypothesis": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "product_defect",
+        "delivery_agent_defect",
+        "disputed_or_failed_product_hypothesis"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "framework_version",
+    "name",
+    "purpose",
+    "defaults",
+    "terms",
+    "requirement_statuses",
+    "roles",
+    "stages",
+    "gates",
+    "record_model",
+    "discovery",
+    "quality_categories",
+    "authority_boundaries",
+    "run_controls",
+    "feedback_routes"
+  ],
+  "additionalProperties": false
+}

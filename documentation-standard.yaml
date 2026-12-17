@@ -1,0 +1,208 @@
+schema_version: "1.0"
+kind: DocumentationStandard
+id: adlc-documentation
+language: en-US
+purpose: Explain what the system does and how to use it.
+reference:
+  name: ASD-STE100
+  issue: 9
+  published: "2025-01-15"
+  url: https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf
+  formal_compliance_claim: false
+sentence_rules:
+  procedural_max_words: 20
+  descriptive_max_words: 25
+  paragraph_max_sentences: 6
+  active_voice: true
+  one_instruction_per_procedural_sentence: true
+  one_topic_per_descriptive_sentence: true
+  retain_articles: true
+  allow_contractions: false
+  allow_semicolons_in_prose: false
+  use_lists_for_complex_conditions: true
+  preserve_necessary_conditions_and_exceptions: true
+terminology_rules:
+  define_before_use: true
+  one_name_per_concept: true
+  one_meaning_per_term: true
+  preserve_code_identifiers: true
+  use_dictionary_meanings_and_parts_of_speech: true
+  approve_subject_specific_terms: true
+  prohibited_jargon_as_technical_terms: true
+  noun_only_examples:
+    - term: check
+      action: Do a check.
+    - term: test
+      action: Do the test.
+explanation_rules:
+  - State the action first.
+  - Name the person, function, or process that performs the action.
+  - Explain required inputs, results, failures, and side effects.
+  - Give a concrete scenario for an important rule.
+  - Put unusual accepted values in a separate technical note.
+  - State what remains after a partial failure.
+  - Explain ownership and operation order when work overlaps.
+  - Keep design goals separate from implemented features.
+  - Describe an all-or-nothing operation in those words.
+  - Link to detailed behavior instead of copying an algorithm across guides.
+  - Remove editorial history from product explanations.
+  - Preserve citations where they support a technical claim.
+redundant_qualifications:
+  preferred: The function uses the supplied value.
+  avoid:
+    - verbatim
+    - unchanged
+    - exactly as supplied
+source_contract_sections:
+  - Purpose
+  - Args
+  - Returns
+  - Raises
+  - Notes
+review_requirements:
+  - Compare documented names, options, and signatures with the implementation.
+  - Run examples with fictional data in a temporary environment.
+  - Run applicable tests and inspect their reported results.
+  - Validate YAML structure and cross-record references.
+  - Compare executable code when a change edits comments or docstrings.
+  - Do compilation and shell syntax checks when applicable.
+  - Run git diff --check.
+  - Do a check of links and source references.
+  - Read the text for meaning and missing conditions.
+  - Record evidence limits beside the result they affect.
+validation_boundary: Automated checks cover structure and selected consistency rules. Human review covers meaning and dictionary use.
+prose_skill:
+  name: write-timeless-technical-prose
+  path: .agents/skills/write-timeless-technical-prose/SKILL.md
+  execution_mode: agent_instructions_with_local_checkers
+  source: https://github.com/hwillGIT/library-of-context
+example_policy:
+  purpose: Show how to apply each rule rather than leaving interpretation to the writer.
+  source_excerpt_usage: Short quotations identify the source pattern. Preferred wording is an original teaching example.
+  implementation: Select a matching example, preserve the stated behavior, and verify it against the actual implementation.
+  validation_limit: Schema validation confirms the example fields. A reviewer verifies the meaning and source attribution.
+examples:
+  - id: EX-CONTRACT
+    rule: Explain behavior beyond the method name.
+    source:
+      title: Oracle - How to Write Doc Comments for the Javadoc Tool
+      url: https://www.oracle.com/java/technologies/javase/writing-doc-comments.html
+      locator: Add description beyond the API name - setToolTipText example
+      excerpt: Registers the text to display in a tool tip.
+    avoid: Sets the tool tip text.
+    preferred: >-
+      Registers the text shown when the pointer rests over this component.
+      If text is null, this component does not display a tooltip.
+    why: The description explains when the text appears and how to turn the tooltip off.
+    preserve:
+      - The text belongs to this component.
+      - The tooltip appears when the pointer remains over the component.
+      - A null text value disables the tooltip for this component.
+    scenario:
+      given: A component with a registered tooltip.
+      when: The caller supplies null as the tooltip text.
+      then: The component does not display its tooltip.
+  - id: EX-NULL
+    rule: State the input condition, returned value, and failure separately.
+    source:
+      title: Oracle Java SE 21 - Objects.requireNonNull
+      url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Objects.html
+      locator: requireNonNull(T obj) - Returns and Throws
+      excerpt: Checks that the specified object reference is not null.
+    avoid: Ensures object validity through nullity enforcement.
+    preferred: >-
+      Here, null means that the value refers to no object.
+      If obj is not null, the function returns obj.
+      If obj is null, the function throws NullPointerException.
+    why: The reader can predict both outcomes without interpreting an abstract validity claim.
+    preserve:
+      - The function returns the input object when it is not null.
+      - A null input causes NullPointerException.
+      - The function does not establish other properties of the object.
+    scenario:
+      given: A caller with no object reference.
+      when: The caller passes null to Objects.requireNonNull.
+      then: The call throws NullPointerException instead of returning an object.
+  - id: EX-CONCURRENCY
+    rule: Preserve the operation boundary, blocking, and failure conditions.
+    source:
+      title: Oracle Java SE 21 - ConcurrentHashMap.computeIfAbsent
+      url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html
+      locator: computeIfAbsent - method description and Throws
+      excerpt: The entire method invocation is performed atomically.
+    avoid: The cache safely creates missing values with seamless concurrency.
+    preferred: |-
+      An atomic operation takes effect as one operation for this map.
+      If the key is absent, this call invokes mappingFunction once.
+      The call stores the result unless it is null.
+
+      Some other updates can wait while the function runs.
+      Keep the function short and do not modify this map from it.
+      If the function throws, this call leaves the mapping absent.
+    why: A general safety claim hides when work runs, what can wait, and what happens after failure.
+    preserve:
+      - The atomic guarantee applies to this ConcurrentHashMap method call.
+      - The function runs once per invocation when the key is absent, and not when a value is present.
+      - A null result leaves the mapping absent and permits a later call to compute again.
+      - A null key or function causes NullPointerException.
+      - A detectably nonterminating recursive update causes IllegalStateException.
+      - An exception or error from the function leaves the mapping unestablished by this call.
+      - The contract does not promise one computation for the lifetime of a key.
+      - The contract does not describe a transaction across external services.
+    scenario:
+      given: A key with no mapped value.
+      when: The function returns null during one call and another call later requests the key.
+      then: The later call can invoke the function again because no value was stored.
+  - id: EX-COMMENT
+    rule: Compare a comment with the actual behavior before simplifying it.
+    source:
+      title: Steve McConnell - Code Complete, second edition, section 32.4
+      url: https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch32s04.html
+      locator: Example 32-3 - Java Mystery Routine Number One
+      excerpt: write out the sums 1..n for all n from 1 to num
+    avoid: Print successive sums from one to n.
+    preferred: Print the first num Fibonacci numbers.
+    why: A shorter comment remains wrong if it describes the wrong calculation.
+    preserve:
+      - The book uses this example to demonstrate an incorrect comment.
+      - The routine prints Fibonacci numbers rather than successive sums.
+      - The preferred wording is a correction for the teaching example, not a quotation from the book.
+    scenario:
+      given: The example routine receives num equal to 4.
+      when: The loop prints its four values.
+      then: The values are 1, 1, 2, and 3.
+  - id: EX-DESIGN-REASON
+    rule: Put a necessary design reason beside the relevant code.
+    source:
+      title: Steve McConnell - Code Complete, second edition, section 5.4
+      url: https://www.microsoftpressstore.com/articles/article.aspx?p=2222451&seqNum=4
+      locator: Capturing Your Design Work - Insert design documentation into the code itself
+      excerpt: Document key design decisions in code comments
+    avoid: This field is an integer.
+    preferred: This USD-only ledger stores amounts in cents so arithmetic does not introduce fractions of a cent.
+    why: The declaration already identifies the type. The comment explains the unit and the reason for the choice.
+    preserve:
+      - This is an original ledger example that applies the book's guidance.
+      - The example supports USD amounts with cent precision only.
+      - The explanation does not claim support for other currencies or fractional cents.
+    scenario:
+      given: The ledger records an amount of 12.34 USD.
+      when: The amount is stored in its integer field.
+      then: The stored value is 1234 cents.
+  - id: EX-TIMELESS
+    rule: Describe the implemented behavior without narrating the edit.
+    source:
+      title: Library of Context - Write Timeless Technical Prose
+      url: https://github.com/hwillGIT/library-of-context/blob/4f2eb3ab7c58918779941654d486240d1090d80a/.agents/skills/write-timeless-technical-prose/SKILL.md
+      locator: Write in one editorial present
+      excerpt: State the mechanism or contract directly.
+    avoid: We have now improved the validator to reject duplicate YAML keys.
+    preferred: The validator rejects duplicate YAML keys.
+    why: The reader needs the behavior rather than the sequence of edits.
+    preserve:
+      - Keep a date when a runtime transition or compatibility rule depends on it.
+      - Put completed editing history in the changelog.
+    scenario:
+      given: A YAML mapping contains the same key twice.
+      when: The package validator reads the mapping.
+      then: Validation fails with a duplicate-key diagnostic.

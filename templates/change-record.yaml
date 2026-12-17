@@ -1,0 +1,132 @@
+schema_version: "1.0"
+kind: ADLCChange
+record_status: draft
+change_id: replace-with-change-id
+framework_version: "1.1"
+goal:
+  revision: "1"
+  date: null
+  accountable_owner: null
+  backup_owner: null
+  outcome_owner: null
+  service_and_users: null
+  problem: null
+  desired_outcome: null
+  primary_measure: null
+  measure_source: null
+  source_owner: null
+  baseline: null
+  baseline_window: null
+  eligible_population: null
+  target: null
+  measurement_window: null
+  minimum_evidence: null
+  counter_metric: null
+  tolerated_change: null
+  invariants: []
+  stop_conditions: []
+  in_scope: []
+  out_of_scope: []
+  risk_tier: null
+  highest_risk_factor: null
+  decision_rationale: null
+  strongest_alternative: null
+  reopen_when: null
+  decision_reference: null
+  decided_by: null
+  decided_at: null
+requirements: []
+spec:
+  revision: "1"
+  base_revision: null
+  candidate_revision: null
+  acceptance_criteria: []
+slice_ledger: []
+harness:
+  run_id: null
+  policy_version: null
+  work_mode: isolated_development
+  input_references: []
+  dependencies: []
+  workspace: null
+  environment: private_preview
+  owner: null
+  skills_and_versions: []
+  tool_schemas: []
+  allowed_reads: []
+  allowed_writes: []
+  allowed_network_destinations: []
+  data_scope: fictional
+  denied_actions: [production_writes, live_messages, permission_changes, protected_check_changes]
+  human_decision_conditions: []
+  independent_verifier: null
+  fixture_sources: []
+  limits:
+    max_elapsed_seconds: null
+    max_cost: null
+    cost_currency: null
+    max_repair_attempts: null
+    max_parallel_slices: null
+  progress_measure: null
+  checkpoint_reference: null
+  recovery_procedure: null
+  escalation_contact: null
+  next_safe_action: Define the goal and acceptance examples.
+verification_receipts: []
+gate_status:
+  G0: not_evaluated
+  G1: not_evaluated
+  G2: not_requested
+  G3: open
+release:
+  requested: false
+  target_environment: null
+  artifact_digest: null
+  build_id: null
+  verification_receipt_id: null
+  provenance_reference: null
+  policy_reference: null
+  owner: null
+  approved_by: null
+  approved_at: null
+  expires_at: null
+  on_call_contact: null
+  exposure_limits: null
+  promotion_steps: []
+  minimum_volume_and_time: null
+  control_cohort: null
+  service_health_and_error_budget: null
+  promote_when: []
+  hold_when: []
+  abort_when: []
+  fallback: null
+  recovery_rehearsal_reference: null
+  data_reconciliation_owner: null
+  actual_rollout_reference: null
+outcome:
+  evidence_kind: none
+  owner: null
+  observation_reference: null
+  primary_measure_result: null
+  counter_metric_result: null
+  cohort_and_window: null
+  sample_sufficiency: null
+  decision: open
+  decided_at: null
+  follow_up: null
+  follow_up_owner: null
+  due_date: null
+  next_review: null
+pilot_scorecard:
+  baseline_reference: null
+  comparison_method: null
+  user_outcome: null
+  delivery_throughput_and_instability: null
+  accepted_changes_per_attempt: null
+  review_and_rework: null
+  cost_per_accepted_change: null
+  control_and_recovery_results: null
+  decision: pending
+  next_scope: null
+  owner: null
+  reopen_when: null

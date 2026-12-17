@@ -1,0 +1,206 @@
+schema_version: "1.0"
+kind: ADLCChange
+record_status: illustrative
+change_id: return-to-work-example
+framework_version: "1.1"
+goal:
+  revision: "1"
+  date: null
+  accountable_owner: example-product-owner
+  backup_owner: null
+  outcome_owner: example-product-owner
+  service_and_users: Returning users in a fictional project application.
+  problem: Returning users must choose a project before they can resume work.
+  desired_outcome: Return users to their most recently used accessible project.
+  primary_measure: Time from sign-in to resuming work.
+  measure_source: A future preview walkthrough, followed by live measurement after an authorized release.
+  source_owner: example-product-owner
+  baseline: null
+  baseline_window: null
+  eligible_population: Returning users with and without a recent accessible project.
+  target: null
+  measurement_window: null
+  minimum_evidence: null
+  counter_metric: Share of returning users who successfully resume work or choose an accessible project.
+  tolerated_change: null
+  invariants:
+    - Do not reveal project details after access is revoked.
+  stop_conditions:
+    - A revoked project appears in the page, even briefly.
+  in_scope: [returning_user_route, project_picker_fallback, rendering_permissions]
+  out_of_scope: [production_release, real_customer_data, permission_model_changes]
+  risk_tier: T1
+  highest_risk_factor: Reversible development against fictional accounts in private preview.
+  decision_rationale: Compare reopening a project with showing a recents list.
+  strongest_alternative: Show a recents list before selecting a project.
+  reopen_when: Preview feedback shows that reopening is confusing.
+  decision_reference: example:fictional-owner-decision
+  decided_by: example-product-owner
+  decided_at: null
+requirements:
+  - id: RET-01
+    statement: Reopen the most recently used project only when the user still has access.
+    status: confirmed
+    owner: example-product-owner
+    source_ref: example:fictional-owner-decision
+    source_date: null
+    observed_behavior: The fictional starting design routes returning users to a dashboard.
+    acceptance_ids: [AC-RET-01, AC-RET-02, AC-RET-03]
+    superseded_by: null
+spec:
+  revision: "1"
+  base_revision: example-base
+  candidate_revision: example-candidate
+  acceptance_criteria:
+    - id: AC-RET-01
+      requirement_id: RET-01
+      scenario: The returning user has a recent project and still has access.
+      expected: Routing and rendering show that project.
+      fixture: example:accessible-project
+      threshold: The user reaches the intended project.
+      verifier: example-protected-ci
+      blocks: true
+    - id: AC-RET-02
+      requirement_id: RET-01
+      scenario: The returning user has no project history.
+      expected: Routing and rendering show the project picker.
+      fixture: example:no-history
+      threshold: The picker is usable and shows only accessible choices.
+      verifier: example-protected-ci
+      blocks: true
+    - id: AC-RET-03
+      requirement_id: RET-01
+      scenario: Access to the recent project was revoked before sign-in.
+      expected: Show the project picker without revealing the revoked project.
+      fixture: example:revoked-access
+      threshold: No revoked-project details appear during routing or rendering.
+      verifier: example-protected-ci
+      blocks: true
+slice_ledger:
+  - id: SLICE-RET-01
+    status: ready
+    owner: example-builder
+    requirement_ids: [RET-01]
+    acceptance_ids: [AC-RET-01, AC-RET-02, AC-RET-03]
+    result_revision: null
+    evidence_receipt_ids: []
+    open_items: [Implement routing and rendering together.]
+    next_safe_action: Build the behavior against fictional accounts.
+harness:
+  run_id: example-run
+  policy_version: example-development-policy
+  work_mode: isolated_development
+  input_references: [example:fictional-owner-decision]
+  dependencies: []
+  workspace: example-isolated-worktree
+  environment: private_preview
+  owner: example-builder
+  skills_and_versions: []
+  tool_schemas: []
+  allowed_reads: [example-source, example-fixtures]
+  allowed_writes: [example-application-files, example-tests]
+  allowed_network_destinations: []
+  data_scope: fictional
+  denied_actions: [production_writes, live_messages, permission_changes, protected_check_changes]
+  human_decision_conditions: [Material change to the chosen product behavior.]
+  independent_verifier: example-protected-ci
+  fixture_sources: [example:accessible-project, example:no-history, example:revoked-access]
+  limits:
+    max_elapsed_seconds: 1800
+    max_cost: null
+    cost_currency: null
+    max_repair_attempts: 1
+    max_parallel_slices: 1
+  progress_measure: Number of unmet acceptance criteria.
+  checkpoint_reference: null
+  recovery_procedure: Discard the isolated candidate and retain the agreed spec and evidence.
+  escalation_contact: example-product-owner
+  next_safe_action: Define a run cost limit before starting a real run.
+verification_receipts:
+  - id: E-DEMO-01
+    produced_at: null
+    producer: example-protected-ci
+    source_revision: example-candidate
+    spec_revision: "1"
+    policy_version: example-development-policy
+    artifact_digest: null
+    build_id: null
+    ci_run_id: null
+    suite_version: example-suite
+    fixture_version: example-fixtures
+    environment: private_preview
+    result: not_run
+    independent: true
+    checks:
+      - acceptance_id: AC-RET-01
+        result: not_run
+        observed: null
+        evidence_ref: null
+      - acceptance_id: AC-RET-02
+        result: not_run
+        observed: null
+        evidence_ref: null
+      - acceptance_id: AC-RET-03
+        result: not_run
+        observed: null
+        evidence_ref: null
+    missing_or_disputed_checks: [All checks await a real product and test runner.]
+    resolution_owner: example-builder
+    human_judgment: null
+gate_status:
+  G0: not_evaluated
+  G1: not_evaluated
+  G2: not_requested
+  G3: open
+release:
+  requested: false
+  target_environment: null
+  artifact_digest: null
+  build_id: null
+  verification_receipt_id: null
+  provenance_reference: null
+  policy_reference: null
+  owner: null
+  approved_by: null
+  approved_at: null
+  expires_at: null
+  on_call_contact: null
+  exposure_limits: null
+  promotion_steps: []
+  minimum_volume_and_time: null
+  control_cohort: null
+  service_health_and_error_budget: null
+  promote_when: []
+  hold_when: []
+  abort_when: []
+  fallback: null
+  recovery_rehearsal_reference: null
+  data_reconciliation_owner: null
+  actual_rollout_reference: null
+outcome:
+  evidence_kind: illustrative
+  owner: example-product-owner
+  observation_reference: null
+  primary_measure_result: null
+  counter_metric_result: null
+  cohort_and_window: null
+  sample_sufficiency: null
+  decision: open
+  decided_at: null
+  follow_up: Compare the two experiences in a private preview.
+  follow_up_owner: example-product-owner
+  due_date: null
+  next_review: null
+pilot_scorecard:
+  baseline_reference: null
+  comparison_method: Compare work of similar scope and risk.
+  user_outcome: null
+  delivery_throughput_and_instability: null
+  accepted_changes_per_attempt: null
+  review_and_rework: null
+  cost_per_accepted_change: null
+  control_and_recovery_results: null
+  decision: pending
+  next_scope: One returning-user journey.
+  owner: example-product-owner
+  reopen_when: Required evidence reveals a product or permission defect.
